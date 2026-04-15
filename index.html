@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2026</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .search-filter {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-filter input[type="text"] {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 70%;
+            max-width: 300px;
+            font-size: 1em;
+        }
+
+        .search-filter button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-filter button:hover {
+            background-color: #2980b9;
+        }
+
+        #schedule {
+            display: grid;
+            gap: 20px;
+        }
+
+        .talk-card, .break-card {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #3498db;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .talk-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .talk-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .talk-card .time {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .talk-card .speakers {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .talk-card .category {
+            background-color: #bdc3c7;
+            color: #444;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-right: 5px;
+            margin-bottom: 10px;
+        }
+
+        .talk-card p {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .break-card {
+            background-color: #f1c40f;
+            border-left-color: #f39c12;
+            color: #333;
+            text-align: center;
+        }
+
+        .break-card h3 {
+            color: #333;
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .break-card .time {
+            font-weight: bold;
+            color: #c0392b;
+            font-size: 1.1em;
+        }
+
+        .transition-card {
+            background-color: #95a5a6;
+            border-left-color: #7f8c8d;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9em;
+        }
+
+        .transition-card .time {
+            font-weight: bold;
+            color: #ecf0f1;
+            font-size: 1em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .search-filter input[type="text"] {
+                width: 100%;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tech Talks 2026</h1>
+            <p id="event-date"></p>
+        </header>
+
+        <section class="search-filter">
+            <input type="text" id="category-search" placeholder="Search by category (e.g., AI, Web)...">
+            <button id="search-button">Search</button>
+            <button id="clear-search-button">Clear</button>
+        </section>
+
+        <section id="schedule">
+            <!-- Schedule will be dynamically generated here by JavaScript -->
+        </section>
+    </div>
+
+    <script>
+        const eventDate = new Date('2026-04-15T00:00:00'); // April 15, 2026
+        document.getElementById('event-date').innerText = `Date: ${eventDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+
+        const allTalks = [
+            {
+                title: "Introduction to Generative AI",
+                speakers: ["Dr. Alex W.", "Jane D."],
+                category: ["AI", "Machine Learning"],
+                duration: 60,
+                description: "An overview of the latest advancements in generative AI and its practical applications across various industries. Learn about different models and their capabilities."
+            },
+            {
+                title: "Scalable Microservices with Node.js",
+                speakers: ["John S."],
+                category: ["Backend", "Node.js", "Architecture"],
+                duration: 60,
+                description: "Explore best practices for building and deploying scalable microservices using Node.js, including common patterns, tools, and deployment strategies."
+            },
+            {
+                title: "Modern Frontend Development: React Hooks & Beyond",
+                speakers: ["Emily R."],
+                category: ["Frontend", "React", "JavaScript"],
+                duration: 60,
+                description: "Dive deep into React Hooks, context API, and other modern techniques to build robust and performant user interfaces. Best practices and common pitfalls."
+            },
+            {
+                title: "Cloud Native Security in GCP",
+                speakers: ["David L.", "Sarah P."],
+                category: ["Cloud", "Security", "GCP"],
+                duration: 60,
+                description: "Understanding and implementing effective security measures for cloud-native applications deployed on Google Cloud Platform. Focus on identity, data, and network security."
+            },
+            {
+                title: "Data Visualization with D3.js",
+                speakers: ["Michael T."],
+                category: ["Data Science", "Frontend", "Visualization"],
+                duration: 60,
+                description: "Learn to create interactive and compelling data visualizations using the powerful D3.js library. From basic charts to complex graph structures."
+            },
+            {
+                title: "DevOps Practices for AI/ML Workflows",
+                speakers: ["Chloe K."],
+                category: ["DevOps", "AI", "MLOps"],
+                duration: 60,
+                description: "Integrate DevOps principles into your AI/ML development lifecycle. Focus on continuous integration, deployment, and monitoring for machine learning models."
+            }
+        ];
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        function renderSchedule(talksToRender = allTalks) {
+            const scheduleContainer = document.getElementById('schedule');
+            scheduleContainer.innerHTML = ''; // Clear existing schedule
+
+            let currentSlotTime = new Date(eventDate);
+            currentSlotTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+            const totalTalkSlots = 6;
+            let talkCounter = 0;
+
+            for (let i = 0; i < totalTalkSlots; i++) {
+                // Determine if it's a talk or a break/transition
+                const isLunchBreakSlot = (i === Math.floor(totalTalkSlots / 2)); // Lunch after 3rd talk
+
+                if (isLunchBreakSlot) {
+                    // Add transition before lunch if not the very first slot
+                    if (talkCounter > 0) {
+                        const transitionStart = new Date(currentSlotTime);
+                        currentSlotTime.setMinutes(currentSlotTime.getMinutes() + 10);
+                        const transitionEnd = new Date(currentSlotTime);
+                        scheduleContainer.innerHTML += `
+                            <div class="transition-card">
+                                <span class="time">${formatTime(transitionStart)} - ${formatTime(transitionEnd)}</span>
+                                <h3>Transition</h3>
+                            </div>
+                        `;
+                    }
+
+                    // Add Lunch Break
+                    const lunchStart = new Date(currentSlotTime);
+                    currentSlotTime.setMinutes(currentSlotTime.getMinutes() + 60);
+                    const lunchEnd = new Date(currentSlotTime);
+                    scheduleContainer.innerHTML += `
+                        <div class="break-card">
+                            <span class="time">${formatTime(lunchStart)} - ${formatTime(lunchEnd)}</span>
+                            <h3>Lunch Break</h3>
+                        </div>
+                    `;
+                }
+
+                // Add a talk
+                if (talkCounter < talksToRender.length) { // Ensure we don't try to render more talks than available
+                    const talk = talksToRender[talkCounter];
+                    const talkStart = new Date(currentSlotTime);
+                    currentSlotTime.setMinutes(currentSlotTime.getMinutes() + talk.duration);
+                    const talkEnd = new Date(currentSlotTime);
+
+                    scheduleContainer.innerHTML += `
+                        <div class="talk-card">
+                            <span class="time">${formatTime(talkStart)} - ${formatTime(talkEnd)}</span>
+                            <h3>${talk.title}</h3>
+                            <span class="speakers">Speaker(s): ${talk.speakers.join(', ')}</span>
+                            <div>
+                                ${talk.category.map(cat => `<span class="category">${cat}</span>`).join('')}
+                            </div>
+                            <p>${talk.description}</p>
+                        </div>
+                    `;
+                    talkCounter++;
+                }
+
+                // Add transition after talk, unless it's the last talk
+                if (talkCounter < totalTalkSlots && !isLunchBreakSlot) {
+                    const transitionStart = new Date(currentSlotTime);
+                    currentSlotTime.setMinutes(currentSlotTime.getMinutes() + 10);
+                    const transitionEnd = new Date(currentSlotTime);
+                     scheduleContainer.innerHTML += `
+                        <div class="transition-card">
+                            <span class="time">${formatTime(transitionStart)} - ${formatTime(transitionEnd)}</span>
+                            <h3>Transition</h3>
+                        </div>
+                    `;
+                } else if (talkCounter === totalTalkSlots && i === (totalTalkSlots - 1)) {
+                    // If it's the very last talk slot, adjust the transition if needed, or simply end.
+                    // The loop structure means the last transition might be added unnecessarily,
+                    // so we need to be careful here. For 6 talks and 10 min transition, last transition won't be displayed.
+                }
+            }
+        }
+
+        // Search Functionality
+        const categorySearchInput = document.getElementById('category-search');
+        const searchButton = document.getElementById('search-button');
+        const clearSearchButton = document.getElementById('clear-search-button');
+
+        function performSearch() {
+            const searchTerm = categorySearchInput.value.toLowerCase().trim();
+            if (searchTerm === '') {
+                renderSchedule(allTalks); // Show all if search term is empty
+                return;
+            }
+
+            const filteredTalks = allTalks.filter(talk =>
+                talk.category.some(cat => cat.toLowerCase().includes(searchTerm))
+            );
+            renderSchedule(filteredTalks);
+        }
+
+        searchButton.addEventListener('click', performSearch);
+        categorySearchInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        });
+        clearSearchButton.addEventListener('click', () => {
+            categorySearchInput.value = '';
+            renderSchedule(allTalks);
+        });
+
+
+        // Initial render
+        renderSchedule();
+    </script>
+</body>
+</html>
